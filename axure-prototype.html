@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西工校园文明平台 - Axure原型</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #1a1a1a;
+            overflow: hidden;
+        }
+        
+        .axure-header {
+            background: #232323;
+            color: white;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10000;
+            height: 40px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .axure-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .axure-logo-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #00BCD4, #0097A7);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+        }
+        
+        .axure-project-name {
+            color: #00BCD4;
+            font-size: 13px;
+        }
+        
+        .axure-pages {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .axure-page-btn {
+            padding: 5px 12px;
+            background: #3A3A3A;
+            color: #B0B0B0;
+            border: none;
+            border-radius: 3px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .axure-page-btn:hover {
+            background: #4A4A4A;
+            color: white;
+        }
+        
+        .axure-page-btn.active {
+            background: #0097A7;
+            color: white;
+        }
+        
+        .axure-page-btn.current {
+            background: #00BCD4;
+            color: white;
+        }
+        
+        .axure-footer {
+            background: #232323;
+            color: #888;
+            padding: 6px 20px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 10000;
+            height: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            border-top: 1px solid #333;
+        }
+        
+        .axure-watermark {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .axure-watermark-dot {
+            width: 6px;
+            height: 6px;
+            background: #4CAF50;
+            border-radius: 50%;
+        }
+        
+        .axure-note {
+            background: #FFF9C4;
+            border: 1px solid #FFC107;
+            border-radius: 4px;
+            padding: 3px 10px;
+            font-size: 10px;
+            color: #333;
+        }
+        
+        .axure-body {
+            padding-top: 40px;
+            padding-bottom: 28px;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .axure-content {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            background: #E8E8E8;
+        }
+        
+        .axure-phone-frame {
+            max-width: 1400px;
+            margin: 20px auto;
+            background: white;
+            min-height: calc(100vh - 88px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            border-radius: 4px;
+        }
+        
+        .axure-iframe {
+            width: 100%;
+            height: calc(100vh - 88px);
+            border: none;
+            display: block;
+        }
+        
+        .axure-loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #232323;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20000;
+            color: white;
+        }
+        
+        .axure-loading.hidden {
+            display: none;
+        }
+        
+        .axure-loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #3A3A3A;
+            border-top-color: #00BCD4;
+            border-radius: 50%;
+            animation: axure-spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes axure-spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .axure-loading-text {
+            font-size: 14px;
+            color: #B0B0B0;
+        }
+        
+        .axure-page-indicator {
+            position: fixed;
+            bottom: 38px;
+            right: 20px;
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            font-size: 12px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .axure-page-indicator .page-num {
+            color: #666;
+        }
+        
+        .axure-version {
+            color: #666;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Axure加载页面 -->
+    <div class="axure-loading" id="axureLoading">
+        <div class="axure-loading-spinner"></div>
+        <div class="axure-loading-text">正在加载原型...</div>
+    </div>
+
+    <!-- Axure顶部导航栏 -->
+    <header class="axure-header">
+        <div class="axure-logo">
+            <div class="axure-logo-icon">Ax</div>
+            <span>Axure RP 8</span>
+            <span style="color: #666; margin-left: 10px;">›</span>
+            <span class="axure-project-name">西工校园文明平台原型</span>
+        </div>
+        <div class="axure-pages">
+            <button class="axure-page-btn current" data-page="login.html">登录页</button>
+            <button class="axure-page-btn" data-page="index.html">首页</button>
+            <button class="axure-page-btn" data-page="stories.html">文明故事广场</button>
+            <button class="axure-page-btn" data-page="story-detail.html">故事详情</button>
+            <button class="axure-page-btn" data-page="activities.html">活动中心</button>
+            <button class="axure-page-btn" data-page="activity-form.html">活动报名</button>
+            <button class="axure-page-btn" data-page="profile.html">个人中心</button>
+            <button class="axure-page-btn" data-page="admin.html">管理员后台</button>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <div class="axure-body">
+        <div class="axure-content">
+            <div class="axure-phone-frame">
+                <iframe class="axure-iframe" id="mainIframe" src="login.html"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Axure底部标识 -->
+    <footer class="axure-footer">
+        <div class="axure-watermark">
+            <div class="axure-watermark-dot"></div>
+            <span>Generated by Axure RP 8</span>
+        </div>
+        <div class="axure-version">Version 1.0</div>
+        <div class="axure-note">
+            <span>💡 提示：点击顶部导航切换不同页面</span>
+        </div>
+    </footer>
+
+    <!-- 页面指示器 -->
+    <div class="axure-page-indicator">
+        <span class="page-num" id="pageNum">1 / 8</span>
+    </div>
+
+    <script>
+        // 页面列表
+        const pages = [
+            { name: '登录页', file: 'login.html' },
+            { name: '首页', file: 'index.html' },
+            { name: '文明故事广场', file: 'stories.html' },
+            { name: '故事详情', file: 'story-detail.html' },
+            { name: '活动中心', file: 'activities.html' },
+            { name: '活动报名', file: 'activity-form.html' },
+            { name: '个人中心', file: 'profile.html' },
+            { name: '管理员后台', file: 'admin.html' }
+        ];
+        
+        let currentPageIndex = 0;
+        const iframe = document.getElementById('mainIframe');
+        const pageButtons = document.querySelectorAll('.axure-page-btn');
+        const pageNum = document.getElementById('pageNum');
+        const loading = document.getElementById('axureLoading');
+        
+        // 更新页面指示
+        function updatePageIndicator() {
+            pageNum.textContent = `${currentPageIndex + 1} / ${pages.length}`;
+            
+            pageButtons.forEach((btn, index) => {
+                btn.classList.remove('active', 'current');
+                if (index === currentPageIndex) {
+                    btn.classList.add('current');
+                } else if (index < currentPageIndex) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+        
+        // 切换页面
+        function navigateToPage(pageFile, pageIndex) {
+            currentPageIndex = pageIndex;
+            iframe.src = pageFile;
+            updatePageIndicator();
+        }
+        
+        // 绑定导航按钮点击事件
+        pageButtons.forEach((btn, index) => {
+            btn.addEventListener('click', function() {
+                navigateToPage(this.getAttribute('data-page'), index);
+            });
+        });
+        
+        // 键盘导航
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                if (currentPageIndex < pages.length - 1) {
+                    navigateToPage(pages[currentPageIndex + 1].file, currentPageIndex + 1);
+                }
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                if (currentPageIndex > 0) {
+                    navigateToPage(pages[currentPageIndex - 1].file, currentPageIndex - 1);
+                }
+            }
+        });
+        
+        // iframe加载完成
+        iframe.addEventListener('load', function() {
+            loading.classList.add('hidden');
+        });
+        
+        // 初始加载
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                loading.classList.add('hidden');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 西工校园文明平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .profile-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .profile-sidebar {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+        }
+        
+        .user-profile {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 36px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 12px rgba(26, 91, 168, 0.3);
+        }
+        
+        .user-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .user-info {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .user-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .nav-menu {
+            margin-top: 30px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateX(4px);
+        }
+        
+        .nav-item i {
+            font-size: 18px;
+        }
+        
+        .profile-content {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+        }
+        
+        .content-header {
+            margin-bottom: 30px;
+        }
+        
+        .content-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        .content-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        .btn-edit {
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        
+        .btn-edit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .my-stories {
+            space-y: 20px;
+        }
+        
+        .story-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .story-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(26, 91, 168, 0.1);
+        }
+        
+        .story-image {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--secondary), var(--border));
+        }
+        
+        .story-info {
+            flex: 1;
+        }
+        
+        .story-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .story-meta {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        .story-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .story-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .action-btn.edit {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .action-btn.delete {
+            background: var(--danger);
+            color: var(--white);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+        
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .empty-text {
+            font-size: 16px;
+        }
+        
+        .my-activities {
+            space-y: 20px;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .activity-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(26, 91, 168, 0.1);
+        }
+        
+        .activity-image {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--secondary), var(--border));
+        }
+        
+        .activity-info {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .activity-meta {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        .activity-status {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .activity-status.ongoing {
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+        
+        .activity-status.ended {
+            background: rgba(127, 140, 141, 0.1);
+            color: var(--text-light);
+        }
+        
+        .notifications {
+            space-y: 15px;
+        }
+        
+        .notification-item {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .notification-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(26, 91, 168, 0.1);
+        }
+        
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .notification-title {
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+        
+        .notification-time {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .notification-content {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        .notification-read {
+            background: var(--secondary);
+        }
+        
+        .settings-form {
+            space-y: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 91, 168, 0.1);
+        }
+        
+        .btn-save {
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-save:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" fill="white"/>
+                        <path d="M20 8L26 16H14L20 8Z" fill="#1a5ba8"/>
+                        <path d="M12 22C12 22 16 30 20 30C24 30 28 22 28 22" stroke="#1a5ba8" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="20" cy="20" r="4" fill="#1a5ba8"/>
+                    </svg>
+                </div>
+                <div class="logo-text">西工校园<span>文明</span>平台</div>
+            </div>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-item">首页</a>
+                <a href="stories.html" class="nav-item">文明故事</a>
+                <a href="activities.html" class="nav-item">活动中心</a>
+                <a href="#" class="nav-item">
+                    消息
+                    <span class="badge">3</span>
+                </a>
+                <div class="dropdown">
+                    <a href="profile.html" class="nav-item active">
+                        <div class="user-info">
+                            <div class="user-avatar">张</div>
+                            <span class="user-name">张三</span>
+                        </div>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item">
+                            <span>👤</span>
+                            <span>个人中心</span>
+                        </div>
+                        <div class="dropdown-item">
+                            <span>📋</span>
+                            <span>我的发布</span>
+                        </div>
+                        <div class="dropdown-item">
+                            <span>⭐</span>
+                            <span>我的收藏</span>
+                        </div>
+                        <div class="dropdown-item">
+                            <span>⚙️</span>
+                            <span>账号设置</span>
+                        </div>
+                        <div class="dropdown-item">
+                            <span>🚪</span>
+                            <span>退出登录</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="profile-container">
+            <!-- 侧边栏 -->
+            <div class="profile-sidebar">
+                <div class="user-profile">
+                    <div class="user-avatar">张</div>
+                    <h3 class="user-name">张三</h3>
+                    <p class="user-info">计算机学院 · 2024级</p>
+                    <div class="user-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">发布</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">28</div>
+                            <div class="stat-label">收藏</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">15</div>
+                            <div class="stat-label">活动</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="nav-menu">
+                    <div class="nav-item active" data-section="info">
+                        <span>👤</span>
+                        <span>个人信息</span>
+                    </div>
+                    <div class="nav-item" data-section="stories">
+                        <span>📋</span>
+                        <span>我的发布</span>
+                    </div>
+                    <div class="nav-item" data-section="collections">
+                        <span>⭐</span>
+                        <span>我的收藏</span>
+                    </div>
+                    <div class="nav-item" data-section="activities">
+                        <span>🏃</span>
+                        <span>我的活动</span>
+                    </div>
+                    <div class="nav-item" data-section="notifications">
+                        <span>🔔</span>
+                        <span>消息通知</span>
+                        <span class="badge" style="margin-left: auto;">3</span>
+                    </div>
+                    <div class="nav-item" data-section="settings">
+                        <span>⚙️</span>
+                        <span>账号设置</span>
+                    </div>
+                    <div class="nav-item" style="margin-top: 40px; color: var(--danger);">
+                        <span>🚪</span>
+                        <span>退出登录</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 主要内容 -->
+            <div class="profile-content">
+                <!-- 个人信息 -->
+                <div class="section" id="info-section">
+                    <div class="content-header">
+                        <h2 class="content-title">个人信息</h2>
+                        <p class="content-subtitle">查看和编辑个人基本信息</p>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">姓名</span>
+                            <span class="info-value">张三</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">学号</span>
+                            <span class="info-value">2024010101</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">性别</span>
+                            <span class="info-value">男</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">联系方式</span>
+                            <span class="info-value">138****1234</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">学院</span>
+                            <span class="info-value">计算机学院</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">年级</span>
+                            <span class="info-value">2024级</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">专业</span>
+                            <span class="info-value">计算机科学与技术</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">文明积分</span>
+                            <span class="info-value">128分</span>
+                        </div>
+                    </div>
+                    <a href="#" class="btn-edit">编辑信息</a>
+                </div>
+
+                <!-- 我的发布 -->
+                <div class="section" id="stories-section" style="display: none;">
+                    <div class="content-header">
+                        <h2 class="content-title">我的发布</h2>
+                        <p class="content-subtitle">查看和管理我发布的文明故事</p>
+                    </div>
+                    <div class="my-stories">
+                        <div class="story-item">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=students%20helping%20elderly%20on%20campus%2C%20warm%20scene&image_size=landscape_4_3" alt="故事" class="story-image">
+                            <div class="story-info">
+                                <h4 class="story-title">热心学子帮助老人，传递校园温情</h4>
+                                <p class="story-meta">发布于 2024-04-20 14:30</p>
+                                <div class="story-stats">
+                                    <span>👍 128</span>
+                                    <span>💬 32</span>
+                                    <span>📖 1,245</span>
+                                </div>
+                            </div>
+                            <div class="story-actions">
+                                <a href="#" class="action-btn edit">编辑</a>
+                                <a href="#" class="action-btn delete">删除</a>
+                            </div>
+                        </div>
+                        <div class="story-item">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=students%20cleaning%20campus%20together%2C%20volunteer%20activity&image_size=landscape_4_3" alt="故事" class="story-image">
+                            <div class="story-info">
+                                <h4 class="story-title">志愿者团队开展校园清洁活动</h4>
+                                <p class="story-meta">发布于 2024-04-18 10:15</p>
+                                <div class="story-stats">
+                                    <span>👍 96</span>
+                                    <span>💬 24</span>
+                                    <span>📖 876</span>
+                                </div>
+                            </div>
+                            <div class="story-actions">
+                                <a href="#" class="action-btn edit">编辑</a>
+                                <a href="#" class="action-btn delete">删除</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 我的收藏 -->
+                <div class="section" id="collections-section" style="display: none;">
+                    <div class="content-header">
+                        <h2 class="content-title">我的收藏</h2>
+                        <p class="content-subtitle">查看我收藏的文明故事</p>
+                    </div>
+                    <div class="my-stories">
+                        <div class="story-item">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=students%20donating%20books%20to%20rural%20schools%2C%20charity%20activity&image_size=landscape_4_3" alt="故事" class="story-image">
+                            <div class="story-info">
+                                <h4 class="story-title">图书捐赠活动温暖山区孩子</h4>
+                                <p class="story-meta">发布于 2024-04-15 09:30 · 作者：张伟</p>
+                                <div class="story-stats">
+                                    <span>👍 156</span>
+                                    <span>💬 45</span>
+                                    <span>📖 1,523</span>
+                                </div>
+                            </div>
+                            <div class="story-actions">
+                                <a href="#" class="action-btn delete">取消收藏</a>
+                            </div>
+                        </div>
+                        <div class="story-item">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=students%20helping%20each%20other%20with%20studies%2C%20peer%20tutoring&image_size=landscape_4_3" alt="故事" class="story-image">
+                            <div class="story-info">
+                                <h4 class="story-title">学霸组建学习小组，帮助同学共同进步</h4>
+                                <p class="story-meta">发布于 2024-04-12 16:45 · 作者：刘洋</p>
+                                <div class="story-stats">
+                                    <span>👍 89</span>
+                                    <span>💬 18</span>
+                                    <span>📖 756</span>
+                                </div>
+                            </div>
+                            <div class="story-actions">
+                                <a href="#" class="action-btn delete">取消收藏</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 我的活动 -->
+                <div class="section" id="activities-section" style="display: none;">
+                    <div class="content-header">
+                        <h2 class="content-title">我的活动</h2>
+                        <p class="content-subtitle">查看我参与的志愿活动</p>
+                    </div>
+                    <div class="my-activities">
+                        <div class="activity-item">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=campus%20volunteer%20activity%20poster%2C%20community%20service&image_size=landscape_4_3" alt="活动" class="activity-image">
+                            <div class="activity-info">
+                                <h4 class="activity-title">校园环保志愿行</h4>
+                                <p class="activity-meta">2024-05-01 09:00-12:00 · 校园各区域</p>
+                                <span class="activity-status ongoing">进行中</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elderly%20care%20volunteer%20activity%20poster&image_size=landscape_4_3" alt="活动" class="activity-image">
+                            <div class="activity-info">
+                                <h4 class="activity-title">敬老院爱心之旅</h4>
+                                <p class="activity-meta">2024-05-08 14:00-17:00 · 市敬老院</p>
+                                <span class="activity-status ongoing">进行中</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tree%20planting%20activity%20poster%2C%20environmental%20protection&image_size=landscape_4_3" alt="活动" class="activity-image">
+                            <div class="activity-info">
+                                <h4 class="activity-title">植树节校园绿化活动</h4>
+                                <p class="activity-meta">2024-03-12 09:00-12:00 · 校园西区</p>
+                                <span class="activity-status ended">已结束</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 消息通知 -->
+                <div class="section" id="notifications-section" style="display: none;">
+                    <div class="content-header">
+                        <h2 class="content-title">消息通知</h2>
+                        <p class="content-subtitle">查看最新的系统通知和活动提醒</p>
+                    </div>
+                    <div class="notifications">
+                        <div class="notification-item">
+                            <div class="notification-header">
+                                <h4 class="notification-title">活动报名成功</h4>
+                                <span class="notification-time">2024-04-26 10:30</span>
+                            </div>
+                            <p class="notification-content">您已成功报名「校园环保志愿行」活动，请按时参加。</p>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-header">
+                                <h4 class="notification-title">故事审核通过</h4>
+                                <span class="notification-time">2024-04-20 16:45</span>
+                            </div>
+                            <p class="notification-content">您发布的故事「热心学子帮助老人，传递校园温情」已审核通过并发布。</p>
+                        </div>
+                        <div class="notification-item notification-read">
+                            <div class="notification-header">
+                                <h4 class="notification-title">系统通知</h4>
+                                <span class="notification-time">2024-04-15 09:00</span>
+                            </div>
+                            <p class="notification-content">文明之星评选活动已启动，请积极参与。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 账号设置 -->
+                <div class="section" id="settings-section" style="display: none;">
+                    <div class="content-header">
+                        <h2 class="content-title">账号设置</h2>
+                        <p class="content-subtitle">修改账号密码和其他设置</p>
+                    </div>
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label class="form-label">原密码</label>
+                            <input type="password" class="form-control" placeholder="请输入原密码">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">新密码</label>
+                            <input type="password" class="form-control" placeholder="请输入新密码">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">确认新密码</label>
+                            <input type="password" class="form-control" placeholder="请再次输入新密码">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">邮箱</label>
+                            <input type="email" class="form-control" placeholder="请输入邮箱地址">
+                        </div>
+                        <button type="submit" class="btn-save">保存设置</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>西工校园文明平台</h4>
+                    <p>共建文明校园，共享美好时光。记录校园文明故事，展现西工学子风采。</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <a href="index.html">首页</a><br>
+                    <a href="stories.html">文明故事</a><br>
+                    <a href="activities.html">活动中心</a><br>
+                    <a href="profile.html">个人中心</a>
+                </div>
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <p>邮箱：contact@campus-civilization.edu.cn</p>
+                    <p>电话：029-88888888</p>
+                    <p>地址：陕西省西安市</p>
+                </div>
+                <div class="footer-section">
+                    <h4>关注我们</h4>
+                    <p>微信公众号：西工校园文明</p>
+                    <p>抖音号：西工文明故事</p>
+                    <p>微博：@西工校园文明平台</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2024 西工校园文明平台 版权所有
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 侧边栏导航切换
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    // 移除所有活动状态
+                    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                    // 添加当前活动状态
+                    this.classList.add('active');
+                    
+                    // 隐藏所有内容区域
+                    document.querySelectorAll('.section').forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    
+                    // 显示对应内容区域
+                    const sectionId = this.getAttribute('data-section');
+                    if (sectionId) {
+                        document.getElementById(sectionId + '-section').style.display = 'block';
+                    }
+                });
+            });
+
+            // 退出登录
+            document.querySelector('.nav-item:last-child').addEventListener('click', function() {
+                if (confirm('确定要退出登录吗？')) {
+                    window.location.href = 'login.html';
+                }
+            });
+
+            // 保存设置
+            const settingsForm = document.querySelector('.settings-form');
+            if (settingsForm) {
+                settingsForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('设置保存成功！');
+                });
+            }
+
+            // 删除故事
+            document.querySelectorAll('.action-btn.delete').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (confirm('确定要删除吗？')) {
+                        this.closest('.story-item').remove();
+                        alert('删除成功！');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

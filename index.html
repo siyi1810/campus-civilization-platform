@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 - 西工校园文明平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero {}
+        .hero-banner {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            transition: transform 0.5s ease;
+        }
+        .hero-content {
+            max-width: 600px;
+            color: var(--white);
+            z-index: 2;
+        }
+        .hero-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero-subtitle {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        .hero-btn {
+            background: var(--white);
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .hero-btn:hover {
+            background: var(--accent);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 50%;
+            object-fit: cover;
+            opacity: 0.2;
+        }
+        .hero-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+        .hero-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .hero-dot.active {
+            background: var(--white);
+            width: 30px;
+            border-radius: 6px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .stories-section {
+            margin-bottom: 40px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .view-more {
+            color: var(--primary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .view-more:hover {
+            color: var(--primary-dark);
+        }
+        
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        
+        .story-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .story-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--secondary), var(--border));
+        }
+        
+        .story-content {
+            padding: 20px;
+        }
+        
+        .story-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        
+        .story-excerpt {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .story-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .story-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .story-stats {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .story-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .activities-section {
+            margin-bottom: 40px;
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .activity-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .activity-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--secondary), var(--border));
+        }
+        
+        .activity-content {
+            padding: 16px;
+        }
+        
+        .activity-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+        
+        .activity-info {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .activity-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .activity-status {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .activity-status.active {
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+        
+        .activity-btn {
+            padding: 6px 16px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .activity-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .sidebar {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+        }
+        
+        .sidebar-section {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .sidebar-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .notice-list {
+            space-y: 16px;
+        }
+        
+        .notice-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .notice-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notice-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+        
+        .notice-date {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px 16px;
+            background: var(--secondary);
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .quick-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--secondary);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .quick-link:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateX(4px);
+        }
+        
+        .quick-link-icon {
+            font-size: 20px;
+        }
+        
+        .quick-link-text {
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" fill="white"/>
+                        <path d="M20 8L26 16H14L20 8Z" fill="#1a5ba8"/>
+                        <path d="M12 22C12 22 16 30 20 30C24 30 28 22 28 22" stroke="#1a5ba8" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="20" cy="20" r="4" fill="#1a5ba8"/>
+                    </svg>
+                </div>
+                <div class="logo-text">西工校园<span>文明</span>平台</div>
+            </div>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-item active">首页</a>
+                <a href="stories.html" class="nav-item">文明故事</a>
+                <a href="activities.html" class="nav-item">活动中心</a>
+                <a href="#" class="nav-item">
+                    消息
+                    <span class="badge">3</span>
+                </a>
+                <div class="dropdown">
+                    <a href="profile.html" class="nav-item">
+                        <div class="user-info">
+                            <div class="user-avatar">张</div>
+                            <span class="user-name">张三</span>
+                        </div>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item">
+                            <span>👤</span>
+                            <span>个人中心</span>
+                        </div>
+                        <div class="dropdown-item">
+                            <span>📋</span>
+                            <span>我的发布</span>
+                        </div>
+                        <div class="dropdown-item">
+                            <span>⭐</span>
+                            <span>我的收藏</span>
+                        </div>
+                        <div class="dropdown-item">
+                            <span>⚙️</span>
+                            <span>账号设置</span>
+                        </div>
+                        <div class="dropdown-item">
+                            <span>🚪</span>
+                            <span>退出登录</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 轮播宣传banner -->
+        <div class="hero">
+            <div class="hero-banner">
+                <div class="hero-slide active">
+                    <div class="hero-content">
+                        <h1 class="hero-title">共建文明校园</h1>
+                        <p class="hero-subtitle">记录身边的文明故事，传递校园正能量，让每一份美好都被看见</p>
+                        <a href="stories.html" class="hero-btn">查看文明故事</a>
+                    </div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20campus%20civilization%20promotion%20banner%20with%20students%20helping%20each%20other%2C%20blue%20theme&image_size=landscape_16_9" alt="文明校园" class="hero-image">
+                </div>
+                <div class="hero-slide">
+                    <div class="hero-content">
+                        <h1 class="hero-title">参与志愿服务</h1>
+                        <p class="hero-subtitle">加入校园志愿服务活动，展现青年担当，共建美好校园</p>
+                        <a href="activities.html" class="hero-btn">参与活动</a>
+                    </div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=volunteer%20students%20working%20together%20on%20campus%2C%20community%20service%2C%20blue%20theme&image_size=landscape_16_9" alt="志愿服务" class="hero-image">
+                </div>
+                <div class="hero-slide">
+                    <div class="hero-content">
+                        <h1 class="hero-title">文明之星评选</h1>
+                        <p class="hero-subtitle">记录文明行为积分，参与文明之星评选，展现西工学子风采</p>
+                        <a href="#" class="hero-btn">了解更多</a>
+                    </div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=student%20award%20ceremony%20for%20civilization%20stars%2C%20campus%20event%2C%20blue%20theme&image_size=landscape_16_9" alt="文明之星" class="hero-image">
+                </div>
+                <div class="hero-indicators">
+                    <div class="hero-dot active" data-index="0"></div>
+                    <div class="hero-dot" data-index="1"></div>
+                    <div class="hero-dot" data-index="2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 左侧内容 -->
+            <div class="main-left">
+                <!-- 精选文明故事 -->
+                <section class="stories-section">
+                    <div class="section-header">
+                        <h2 class="section-title">精选文明故事</h2>
+                        <a href="stories.html" class="view-more">查看更多 →</a>
+                    </div>
+                    <div class="stories-grid">
+                        <div class="story-card">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=students%20helping%20elderly%20on%20campus%2C%20warm%20scene%2C%20campus%20life&image_size=landscape_4_3" alt="文明故事" class="story-image">
+                            <div class="story-content">
+                                <h3 class="story-title">热心学子帮助老人，传递校园温情</h3>
+                                <p class="story-excerpt">近日，我校学生在图书馆门口遇到一位行动不便的老人，主动上前搀扶并护送老人回家，展现了新时代大学生的良好风貌...</p>
+                                <div class="story-meta">
+                                    <div class="story-author">
+                                        <div class="avatar avatar-sm">李</div>
+                                        <span>李明</span>
+                                    </div>
+                                    <div class="story-stats">
+                                        <span class="story-stat">👍 128</span>
+                                        <span class="story-stat">💬 32</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-card">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=students%20cleaning%20campus%20together%2C%20volunteer%20activity%2C%20positive%20energy&image_size=landscape_4_3" alt="文明故事" class="story-image">
+                            <div class="story-content">
+                                <h3 class="story-title">志愿者团队开展校园清洁活动</h3>
+                                <p class="story-excerpt">由校学生会组织的志愿者团队利用周末时间开展校园清洁活动，清理校园角落的垃圾，为美丽校园贡献自己的力量...</p>
+                                <div class="story-meta">
+                                    <div class="story-author">
+                                        <div class="avatar avatar-sm">王</div>
+                                        <span>王芳</span>
+                                    </div>
+                                    <div class="story-stats">
+                                        <span class="story-stat">👍 96</span>
+                                        <span class="story-stat">💬 24</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 热门活动 -->
+                <section class="activities-section">
+                    <div class="section-header">
+                        <h2 class="section-title">热门活动</h2>
+                        <a href="activities.html" class="view-more">查看全部 →</a>
+                    </div>
+                    <div class="activities-grid">
+                        <div class="activity-card">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=campus%20volunteer%20activity%20poster%2C%20community%20service%2C%20blue%20theme&image_size=landscape_4_3" alt="活动" class="activity-image">
+                            <div class="activity-content">
+                                <h3 class="activity-title">校园环保志愿行</h3>
+                                <div class="activity-info">
+                                    📅 2024-05-01<br>
+                                    📍 校园各区域<br>
+                                    👥 32/50人
+                                </div>
+                                <div class="activity-footer">
+                                    <span class="activity-status active">进行中</span>
+                                    <a href="activity-form.html" class="activity-btn">立即报名</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="activity-card">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elderly%20care%20volunteer%20activity%20poster%2C%20community%20service&image_size=landscape_4_3" alt="活动" class="activity-image">
+                            <div class="activity-content">
+                                <h3 class="activity-title">敬老院爱心之旅</h3>
+                                <div class="activity-info">
+                                    📅 2024-05-08<br>
+                                    📍 市敬老院<br>
+                                    👥 15/20人
+                                </div>
+                                <div class="activity-footer">
+                                    <span class="activity-status active">进行中</span>
+                                    <a href="activity-form.html" class="activity-btn">立即报名</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="activity-card">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=campus%20civilization%20speech%20contest%20poster%2C%20academic%20event&image_size=landscape_4_3" alt="活动" class="activity-image">
+                            <div class="activity-content">
+                                <h3 class="activity-title">文明校园演讲比赛</h3>
+                                <div class="activity-info">
+                                    📅 2024-05-15<br>
+                                    📍 学术报告厅<br>
+                                    👥 45/60人
+                                </div>
+                                <div class="activity-footer">
+                                    <span class="activity-status active">进行中</span>
+                                    <a href="activity-form.html" class="activity-btn">立即报名</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 右侧边栏 -->
+            <div class="sidebar">
+                <!-- 校园公告 -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">校园公告</h3>
+                    <div class="notice-list">
+                        <div class="notice-item">
+                            <div class="notice-title">关于开展2024年文明校园创建活动的通知</div>
+                            <div class="notice-date">2024-04-20</div>
+                        </div>
+                        <div class="notice-item">
+                            <div class="notice-title">2024年春季学期志愿服务活动安排</div>
+                            <div class="notice-date">2024-04-15</div>
+                        </div>
+                        <div class="notice-item">
+                            <div class="notice-title">文明之星评选活动启动通知</div>
+                            <div class="notice-date">2024-04-10</div>
+                        </div>
+                        <div class="notice-item">
+                            <div class="notice-title">校园环境整治行动倡议书</div>
+                            <div class="notice-date">2024-04-05</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据统计 -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">平台数据</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">1,248</div>
+                            <div class="stat-label">文明故事</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">326</div>
+                            <div class="stat-label">志愿活动</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5,821</div>
+                            <div class="stat-label">参与人数</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24</div>
+                            <div class="stat-label">文明之星</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 快捷链接 -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">快捷链接</h3>
+                    <div class="quick-links">
+                        <a href="#" class="quick-link">
+                            <span class="quick-link-icon">📝</span>
+                            <span class="quick-link-text">发布文明故事</span>
+                        </a>
+                        <a href="#" class="quick-link">
+                            <span class="quick-link-icon">🏃</span>
+                            <span class="quick-link-text">发起志愿活动</span>
+                        </a>
+                        <a href="#" class="quick-link">
+                            <span class="quick-link-icon">🏆</span>
+                            <span class="quick-link-text">文明积分查询</span>
+                        </a>
+                        <a href="#" class="quick-link">
+                            <span class="quick-link-icon">📞</span>
+                            <span class="quick-link-text">联系管理员</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>西工校园文明平台</h4>
+                    <p>共建文明校园，共享美好时光。记录校园文明故事，展现西工学子风采。</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <a href="index.html">首页</a><br>
+                    <a href="stories.html">文明故事</a><br>
+                    <a href="activities.html">活动中心</a><br>
+                    <a href="profile.html">个人中心</a>
+                </div>
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <p>邮箱：contact@campus-civilization.edu.cn</p>
+                    <p>电话：029-88888888</p>
+                    <p>地址：陕西省西安市</p>
+                </div>
+                <div class="footer-section">
+                    <h4>关注我们</h4>
+                    <p>微信公众号：西工校园文明</p>
+                    <p>抖音号：西工文明故事</p>
+                    <p>微博：@西工校园文明平台</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2024 西工校园文明平台 版权所有
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 轮播图功能
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.hero-dot');
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.transform = `translateX(${(i - index) * 100}%)`;
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+        }
+        
+        function nextSlide() {
+            showSlide((currentSlide + 1) % slides.length);
+        }
+        
+        // 自动轮播
+        setInterval(nextSlide, 5000);
+        
+        // 点击指示器切换
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            document.body.classList.add('fade-in');
+        });
+    </script>
+</body>
+</html>
